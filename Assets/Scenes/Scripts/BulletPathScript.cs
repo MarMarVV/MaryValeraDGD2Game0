@@ -10,6 +10,7 @@ public class BulletPathScript : MonoBehaviour
     public float RandomAmp;
     public float RandomPosition;
     
+    public Ray newRay;
     public RaycastHit Hit;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,21 +21,13 @@ public class BulletPathScript : MonoBehaviour
         RandomAmp = Random.Range(0f,1f);
         RandomPosition = Random.Range(-20f,20f);
 
-        PlayerHeart = GameObject.FindObjectWithTag("Player");
+        PlayerHeart = GameObject.FindWithTag("Player");
     }
 
     // Update is called once per frame
     void Update()
     { //World of Zero
-        var newRay = new Ray(this.transform.position, this.transform.forward);
-        RaycastHit Hit;
-
-        if(Physics.Raycast(newRay, out Hit , 60f)){
-            if(other.CompareTag("Player")){
-                 transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 5f);
-                 }
-        }
-        
+        newRay = new Ray(this.transform.position, this.transform.forward); 
         if(RandomPosition > 0){
             RandomX = -RandomX;
         }
@@ -46,6 +39,14 @@ public class BulletPathScript : MonoBehaviour
         transform.position = new Vector3(RandomPosition + RandomX* Time.time,22f+Mathf.Sin((RandomY*Mathf.Deg2Rad)*Time.time)*RandomAmp,RandomZ);
     }
 
+    void OnTriggerEnter(Collider other)
+    {
+        if(Physics.Raycast(newRay, out Hit , 60f)){
+            if(other.CompareTag("Player")){
+                 transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 5f);
+                 }
+        }
+    }
     void OnDrawGizmos(){
     Gizmos.color =Color.blue;
     Gizmos.DrawWireSphere(Hit.point,radius: 10f);
