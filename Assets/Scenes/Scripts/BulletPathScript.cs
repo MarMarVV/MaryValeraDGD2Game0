@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BulletPathScript : MonoBehaviour
 {
+    public GameObject PlayerHeart;
     public GameObject Bullet;
     public float RandomX;
     public float RandomY;
@@ -9,6 +10,7 @@ public class BulletPathScript : MonoBehaviour
     public float RandomAmp;
     public float RandomPosition;
     
+    public RaycastHit Hit;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,7 +24,11 @@ public class BulletPathScript : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {
+    { //World of Zero
+        var newRay = new Ray(this.transform.position, this.transform.forward);
+        RaycastHit Hit;
+        //if ray hits an object
+        //if(other.CompareTag("Player")){ transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 5f);}
         if(RandomPosition > 0){
             RandomX = -RandomX;
         }
@@ -32,5 +38,10 @@ public class BulletPathScript : MonoBehaviour
         //Mathf.Sin(frequency(aka speed between amp)), * amp!
         //new Vector3(Starting pos + Speed*TimeScale, Starting pos +SinWave, 0)
         transform.position = new Vector3(RandomPosition + RandomX* Time.time,22f+Mathf.Sin((RandomY*Mathf.Deg2Rad)*Time.time)*RandomAmp,RandomZ);
+    }
+
+    void OnDrawGizmos(){
+    Gizmos.color =Color.blue;
+    Gizmos.DrawWireSphere(Hit.point,radius: 10f);
     }
 }

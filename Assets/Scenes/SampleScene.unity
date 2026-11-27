@@ -215,6 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59b88943d3ad498479bea3d25b08ceb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPathScript
+  PlayerHeart: {fileID: 1227697943}
   Bullet: {fileID: 287457798}
   RandomX: 0
   RandomY: 0
@@ -1446,6 +1447,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 6cec865e31f898c49927e1dba9898ee6, type: 3}
       propertyPath: m_Name
       value: UnderTaleHeart
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6cec865e31f898c49927e1dba9898ee6, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3616844112969948802, guid: 6cec865e31f898c49927e1dba9898ee6, type: 3}
       propertyPath: m_Materials.Array.size
