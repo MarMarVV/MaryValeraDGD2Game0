@@ -20,6 +20,7 @@ public class BulletPathScript : MonoBehaviour
         RandomAmp = Random.Range(0f,1f);
         RandomPosition = Random.Range(-20f,20f);
 
+        PlayerHeart = GameObject.FindObjectWithTag("Player");
     }
 
     // Update is called once per frame
@@ -27,8 +28,13 @@ public class BulletPathScript : MonoBehaviour
     { //World of Zero
         var newRay = new Ray(this.transform.position, this.transform.forward);
         RaycastHit Hit;
-        //if ray hits an object
-        //if(other.CompareTag("Player")){ transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 5f);}
+
+        if(Physics.Raycast(newRay, out Hit , 60f)){
+            if(other.CompareTag("Player")){
+                 transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 5f);
+                 }
+        }
+        
         if(RandomPosition > 0){
             RandomX = -RandomX;
         }
