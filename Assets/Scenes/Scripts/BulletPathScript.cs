@@ -49,6 +49,6 @@ public class BulletPathScript : MonoBehaviour
     }
     void OnDrawGizmos(){
     Gizmos.color =Color.blue;
-    Gizmos.DrawWireSphere(Hit.point,radius: 5f);
+    Gizmos.DrawWireSphere(Hit.point,radius: 1f);
     }
 }
