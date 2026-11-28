@@ -9,6 +9,7 @@ public class BulletPathScript : MonoBehaviour
     public float RandomZ;
     public float RandomAmp;
     public float RandomPosition;
+    public bool CanSee;
     
     public Ray newRay;
     public RaycastHit Hit;
@@ -26,29 +27,36 @@ public class BulletPathScript : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    { //World of Zero
+    { //Should change all transform.pos for all objects.
+         if(CanSee == true){
+            transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 0.01f);
+         } else {
+                    //Degree to radians
+            //Time.time => Time elapsed since game started. Most important scales! 
+            //Time.deltaTime => time since last in game frame.
+            //Mathf.Sin(frequency(aka speed between amp)), * amp!
+            //new Vector3(Starting pos + Speed*TimeScale, Starting pos +SinWave, 0)
+            transform.position = new Vector3(RandomPosition + RandomX* Time.time,22f+Mathf.Sin((RandomY*Mathf.Deg2Rad)*Time.time)*RandomAmp,RandomZ);
+         }
+            //World of Zero
         newRay = new Ray(this.transform.position, this.transform.forward); 
         if(RandomPosition > 0){
             RandomX = -RandomX;
         }
-        //Degree to radians
-        //Time.time => Time elapsed since game started. Most important scales! 
-        //Time.deltaTime => time since last in game frame.
-        //Mathf.Sin(frequency(aka speed between amp)), * amp!
-        //new Vector3(Starting pos + Speed*TimeScale, Starting pos +SinWave, 0)
-        transform.position = new Vector3(RandomPosition + RandomX* Time.time,22f+Mathf.Sin((RandomY*Mathf.Deg2Rad)*Time.time)*RandomAmp,RandomZ);
     }
 
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Bullet is trigger");
         if(Physics.Raycast(newRay, out Hit , 60f)){
+            Debug.Log("physics Raycast is true");
             if(other.CompareTag("Player")){
-                 transform.position = Vector3.MoveTowards(transform.position, PlayerHeart.transform.position, 5f);
+                 CanSee = true;
                  }
         }
     }
     void OnDrawGizmos(){
-    Gizmos.color =Color.blue;
-    Gizmos.DrawWireSphere(Hit.point,radius: 1f);
+        Gizmos.color =Color.blue;
+        Gizmos.DrawWireSphere(Hit.point,radius: 1f);
     }
 }

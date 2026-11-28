@@ -222,6 +222,7 @@ MonoBehaviour:
   RandomZ: 0
   RandomAmp: 0
   RandomPosition: 0
+  CanSee: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1417,7 +1418,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6cec865e31f898c49927e1dba9898ee6, type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 3616844112969948802, guid: 6cec865e31f898c49927e1dba9898ee6, type: 3}
       propertyPath: m_Materials.Array.size
@@ -2321,6 +2322,10 @@ PrefabInstance:
       propertyPath: Bullet
       value: 
       objectReference: {fileID: 287457798}
+    - target: {fileID: 6622649912856380158, guid: 0dffb9dfe233bfd4990fbb09ef886e7e, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2394,8 +2399,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 682d4f1f216987f47ab4cdd2ef87757f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavMeshBulletScript
-  bullet: {fileID: 0}
-  whereto: {fileID: 1170348413}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
